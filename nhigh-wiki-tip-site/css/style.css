@@ -1,0 +1,179 @@
+/* N-High Wiki Tip Site - Editorial & Sharp Style */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --color-primary: #010066;
+  --color-primary-dark: #00004d;
+  --color-primary-light: #0d1282;
+  --color-primary-subtle: #eef2ff;
+  --color-accent: #2563eb;
+  --color-accent-gold: #b45309;
+  --color-border: #e2e8f0;
+  --color-border-dark: #cbd5e1;
+  --color-bg-base: #f8fafc;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-bg-base);
+  color: #0f172a;
+  -webkit-tap-highlight-color: transparent;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(1, 0, 102, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(37, 99, 235, 0.04) 0px, transparent 40%),
+    linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Sharp Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Monospace for IDs, tags, code */
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Hero Section with Sharp Gradient & Depth */
+.editorial-hero {
+  background: linear-gradient(135deg, #010066 0%, #080e5e 55%, #0f172a 100%);
+  border: 1px solid #1e293b;
+  position: relative;
+  overflow: hidden;
+}
+
+.editorial-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* Subtle Gradient Divider Lines */
+.gradient-divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, #2563eb 40%, rgba(37, 99, 235, 0) 100%);
+}
+
+.gradient-divider-gold {
+  height: 2px;
+  background: linear-gradient(90deg, #b45309 0%, #f59e0b 50%, rgba(245, 158, 11, 0) 100%);
+}
+
+/* Card Styling - Sharp, Structured, Sophisticated */
+.sharp-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sharp-card:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 4px 12px -2px rgba(1, 0, 102, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+}
+
+.card-accent-top {
+  border-top: 3px solid var(--color-primary);
+}
+
+.card-accent-gold {
+  border-top: 3px solid #b45309;
+}
+
+/* Form Controls - Sharp & Clean */
+.sharp-input {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sharp-input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(1, 0, 102, 0.12);
+}
+
+/* Drag & Drop Area */
+.dropzone-active {
+  border-color: var(--color-primary) !important;
+  background-color: #f8fafc !important;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: 1px solid var(--color-primary-dark);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 2px 4px rgba(1, 0, 102, 0.2);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+  color: var(--color-primary);
+}
+
+/* Toast Animation */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast-anim {
+  animation: slideUpFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Badge Square */
+.sharp-badge {
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N高グループWiki 目撃情報・タレコミ情報局</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#010066',
+              dark: '#00004d',
+              light: '#0a1172',
+              subtle: '#eef2ff',
+              border: '#c7d2fe'
+            },
+            accent: {
+              blue: '#2563eb',
+              gold: '#b45309',
+              slate: '#334155'
+            }
+          },
+          borderRadius: {
+            'none': '0',
+            'sm': '2px',
+            'DEFAULT': '4px',
+            'md': '6px',
+            'lg': '8px',
+            'xl': '12px'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- TOP BRAND ACCENT BAR -->
+  <div class="h-1 w-full bg-[#010066]"></div>
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3 cursor-pointer select-none" onclick="switchTab('submit')">
+          <div class="w-9 h-9 rounded-md bg-[#010066] flex items-center justify-center text-white shadow-sm">
+            <i data-lucide="feather" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-[#010066] border border-slate-200">N高グループ非公式Wiki</span>
+              <span class="text-[10px] text-slate-400 font-mono tracking-tight uppercase">Community Intel</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-none mt-0.5">目撃情報・タレコミ情報局</h1>
+          </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <a href="#" id="header-wiki-link" target="_blank" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Wikiトップへ戻る</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex space-x-1 sm:space-x-6 border-t border-slate-100 overflow-x-auto py-1 text-xs sm:text-sm">
+        <button data-tab-target="submit" class="px-3 py-2.5 rounded-none text-[#010066] border-b-2 border-[#010066] font-bold flex items-center gap-2 whitespace-nowrap transition-colors">
+          <i data-lucide="edit-3" class="w-4 h-4"></i>
+          <span>情報を提供する</span>
+        </button>
+        <button data-tab-target="wanted" class="px-3 py-2.5 rounded-none text-slate-500 font-medium flex items-center gap-2 whitespace-nowrap transition-colors hover:text-[#010066]">
+          <i data-lucide="target" class="w-4 h-4 text-amber-700"></i>
+          <span>WANTED (求む情報)</span>
+          <span class="px-1.5 py-0.2 bg-amber-100 text-amber-900 text-[10px] font-bold rounded-sm">募集一覧</span>
+        </button>
+        <button data-tab-target="tips" class="px-3 py-2.5 rounded-none text-slate-500 font-medium flex items-center gap-2 whitespace-nowrap transition-colors hover:text-[#010066]">
+          <i data-lucide="inbox" class="w-4 h-4"></i>
+          <span>届いた情報 (Wiki編集用)</span>
+        </button>
+        <button data-tab-target="settings" class="px-3 py-2.5 rounded-none text-slate-500 font-medium flex items-center gap-2 whitespace-nowrap transition-colors hover:text-[#010066]">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>設定・公開ガイド</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 w-full">
+
+    <!-- ============================================== -->
+    <!-- TAB 1: SUBMIT FORM (情報を送る) -->
+    <!-- ============================================== -->
+    <div id="tab-panel-submit" class="tab-content-panel space-y-6">
+
+      <!-- Editorial Header Banner -->
+      <div class="editorial-hero rounded-md p-6 sm:p-8 text-white relative shadow-sm">
+        <div class="relative z-10 max-w-3xl">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-white/10 border border-white/20 text-[11px] font-mono font-medium text-slate-200">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-300"></i>
+              ANONYMOUS TIP PORTAL
+            </span>
+            <span class="text-xs text-slate-300">| 完全匿名・10秒で送信可能</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2 text-white">あなたのリアルな目撃情報が、Wikiを創る。</h2>
+          <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
+            キャンパス設備の実態、おすすめ周辺スポット、部活・同好会の活動風景、レポート攻略の知恵など、生徒・関係者の皆様からの情報をお待ちしています。
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Guidance Matrix (Editorial & Sharp) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="sharp-card p-3.5 rounded-md border-slate-200 bg-white">
+          <div class="flex items-center gap-2 mb-1">
+            <div class="w-6 h-6 rounded-sm bg-slate-100 text-[#010066] flex items-center justify-center font-bold">
+              <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-900">キャンパス設備</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-tight">電源・Wi-Fi環境・自習室の混雑状況など</p>
+        </div>
+
+        <div class="sharp-card p-3.5 rounded-md border-slate-200 bg-white">
+          <div class="flex items-center gap-2 mb-1">
+            <div class="w-6 h-6 rounded-sm bg-slate-100 text-[#010066] flex items-center justify-center font-bold">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-900">レポート・学習</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-tight">進め方のコツ・N予備校の活用法など</p>
+        </div>
+
+        <div class="sharp-card p-3.5 rounded-md border-slate-200 bg-white">
+          <div class="flex items-center gap-2 mb-1">
+            <div class="w-6 h-6 rounded-sm bg-slate-100 text-[#010066] flex items-center justify-center font-bold">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-900">部活・同好会</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-tight">実際の活動頻度・雰囲気・参加方法など</p>
+        </div>
+
+        <div class="sharp-card p-3.5 rounded-md border-slate-200 bg-white">
+          <div class="flex items-center gap-2 mb-1">
+            <div class="w-6 h-6 rounded-sm bg-slate-100 text-[#010066] flex items-center justify-center font-bold">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-900">周辺スポット</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-tight">キャンパス周辺の学割ランチ・立ち寄り先</p>
+        </div>
+      </div>
+
+      <!-- Submission Form Card -->
+      <div class="sharp-card card-accent-top rounded-md p-6 sm:p-8 bg-white">
+        <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-4 bg-[#010066] rounded-none inline-block"></span>
+              タレコミ投稿フォーム
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">必須項目（*）をご入力の上、送信してください。</p>
+          </div>
+          <span class="text-[11px] text-slate-400 font-mono">STEP 1 OF 1</span>
+        </div>
+
+        <form id="tip-form" class="space-y-5">
+
+          <!-- Row 1: School & Course & Campus -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                学校種別 <span class="text-rose-600 font-bold">*</span>
+              </label>
+              <select id="tip-school" required class="sharp-input w-full px-3 py-2 text-xs sm:text-sm font-medium text-slate-800">
+                <option value="N高">N高等学校</option>
+                <option value="S高">S高等学校</option>
+                <option value="R高">R高等学校</option>
+                <option value="N中等部">N中等部</option>
+                <option value="N予備校">N予備校</option>
+                <option value="全校共通">全校共通 / グループ全体</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                所属コース <span class="text-rose-600 font-bold">*</span>
+              </label>
+              <select id="tip-course" required class="sharp-input w-full px-3 py-2 text-xs sm:text-sm font-medium text-slate-800">
+                <option value="通学コース">通学コース</option>
+                <option value="ネットコース">ネットコース</option>
+                <option value="オンライン通学コース">オンライン通学コース</option>
+                <option value="通学プログラミングコース">通学プログラミングコース</option>
+                <option value="個別指導コース">個別指導コース</option>
+                <option value="その他・全般">その他・全般</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                キャンパス / 対象エリア
+              </label>
+              <input type="text" id="tip-campus" list="campus-datalist" placeholder="例: 代々木、御茶ノ水、全国" class="sharp-input w-full px-3 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400">
+              <datalist id="campus-datalist"></datalist>
+            </div>
+          </div>
+
+          <!-- Row 2: Category -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+              情報カテゴリ <span class="text-rose-600 font-bold">*</span>
+            </label>
+            <select id="tip-category" required class="sharp-input w-full px-3 py-2 text-xs sm:text-sm font-medium text-slate-800">
+              <option value="campus">🏫 キャンパス事情・設備（自習室・Wi-Fi・電源・内装）</option>
+              <option value="club">🎮 部活・同好会・サークル（活動内容・雰囲気・参加方法）</option>
+              <option value="event">🎪 イベント・行事・文化祭（磁石祭・超会議・スクーリング）</option>
+              <option value="study">📖 授業・レポート・学習法（N予備校・単位取得ハック）</option>
+              <option value="gourmet">🍔 周辺スポット・学割・グルメ（キャンパス周辺のおすすめ店）</option>
+              <option value="daily">✨ 日常・小ネタ・あるある（生徒の日常や雑学）</option>
+              <option value="other">📌 その他・ご意見・情報提供</option>
+            </select>
+          </div>
+
+          <!-- Row 3: Title -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+              タイトル（端的に概要を教えてください） <span class="text-rose-600 font-bold">*</span>
+            </label>
+            <input type="text" id="tip-title" required placeholder="例: 4階奥の自習ブースは午前中が静かで穴場 / 周辺の500円学割ランチ情報" class="sharp-input w-full px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 placeholder-slate-400">
+          </div>
+
+          <!-- Row 4: Content Body -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+              目撃情報・タレコミ内容 <span class="text-rose-600 font-bold">*</span>
+            </label>
+            <textarea id="tip-content" required rows="4" placeholder="具体的な状況、体験談、おすすめポイントなどを詳しくご記入ください。&#10;例: 〇〇キャンパスの2階奥にある席はコンセントが2口あり、Wi-Fiの電波も一番強いです。雨の日はエレベーターが混み合うので早めの到着をおすすめします。" class="sharp-input w-full px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 leading-relaxed"></textarea>
+          </div>
+
+          <!-- Row 5: Details / Tags -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                補足・時期情報（任意）
+              </label>
+              <input type="text" id="tip-details" placeholder="例: 2026年7月時点 / テスト期間中は利用制限あり" class="sharp-input w-full px-3 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                関連タグ（カンマ区切り）
+              </label>
+              <input type="text" id="tip-tags" placeholder="例: 自習室, Wi-Fi, ランチ, 初心者向け" class="sharp-input w-full px-3 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-mono">
+            </div>
+          </div>
+
+          <!-- Row 6: Image Upload Dropzone (Sharp) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+              写真・スクショ添付（任意）
+            </label>
+            <div id="image-dropzone" class="border border-dashed border-slate-300 hover:border-[#010066] bg-slate-50 rounded-md p-5 text-center cursor-pointer transition-colors">
+              <input type="file" id="tip-image-input" accept="image/*" class="hidden">
+              <label for="tip-image-input" class="cursor-pointer flex flex-col items-center justify-center">
+                <i data-lucide="image" class="w-6 h-6 text-slate-400 mb-1.5"></i>
+                <span class="text-xs font-bold text-slate-700">写真をドラッグ＆ドロップ、またはクリックしてファイル選択</span>
+                <span class="text-[11px] text-slate-400 mt-0.5">※ 個人情報や他者の顔が写り込んでいない画像をご使用ください</span>
+              </label>
+            </div>
+
+            <!-- Preview Container -->
+            <div id="image-preview-container" class="hidden mt-3 relative inline-block">
+              <img id="image-preview" src="" alt="プレビュー" class="max-h-48 rounded-md border border-slate-300 shadow-sm object-cover">
+              <button type="button" id="remove-image-btn" class="absolute top-2 right-2 bg-slate-900/80 hover:bg-slate-900 text-white rounded-sm p-1 shadow transition-colors">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 7: Nickname & Credit Consent -->
+          <div class="p-4 bg-slate-50 rounded-md border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex-1 w-full sm:w-auto">
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                ニックネーム（未入力時は「匿名希望の生徒」）
+              </label>
+              <input type="text" id="tip-nickname" placeholder="匿名希望の生徒" class="sharp-input w-full px-3 py-1.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400">
+            </div>
+            <div class="flex items-center gap-2 pt-1 sm:pt-4">
+              <input type="checkbox" id="tip-credit-consent" checked class="w-4 h-4 text-[#010066] rounded-sm border-slate-300 focus:ring-[#010066]">
+              <label for="tip-credit-consent" class="text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                Wiki本文にニックネーム掲載を許可する
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Button (Sharp & Navy) -->
+          <div class="pt-3">
+            <button type="submit" class="w-full py-3.5 btn-primary rounded-md flex items-center justify-center gap-2 text-sm">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>タレコミ・情報を送信する</span>
+            </button>
+            <p class="text-center text-[11px] text-slate-400 mt-2">
+              送信された情報はWiki編集チームが内容を確認の上、適切な記事へまとめさせていただきます。
+            </p>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- TAB 2: WANTED (求む！情報募集中リスト) -->
+    <!-- ============================================== -->
+    <div id="tab-panel-wanted" class="tab-content-panel hidden space-y-6">
+      
+      <!-- Wanted Header Banner -->
+      <div class="bg-gradient-to-r from-slate-900 via-[#010066] to-slate-900 rounded-md p-6 sm:p-8 text-white relative shadow-sm border border-slate-800">
+        <div class="relative z-10 max-w-3xl">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-mono font-bold">
+              <i data-lucide="target" class="w-3.5 h-3.5"></i>
+              EDITORIAL REQUESTS
+            </span>
+            <span class="text-xs text-slate-300">| Wiki編集チームからの情報募集</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2">現在求めている情報テーマ（WANTED）</h2>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Wikiの記事をより充実させるため、以下の項目に関する情報を特に募集しています。該当する情報をお持ちの方はぜひご協力ください。
+          </p>
+        </div>
+      </div>
+
+      <!-- WANTED Grid -->
+      <div id="wanted-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- TAB 3: TIPS DASHBOARD (届いた情報・Wiki編集用) -->
+    <!-- ============================================== -->
+    <div id="tab-panel-tips" class="tab-content-panel hidden space-y-6">
+
+      <!-- Action & Filter Bar -->
+      <div class="sharp-card card-accent-top rounded-md p-6 bg-white space-y-4">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="inbox" class="w-4 h-4 text-[#010066]"></i>
+              <span>タレコミ管理・Wiki編集ダッシュボード</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">届いた情報を確認し、Wiki用Markdown形式で即座にクリップボードへコピーできます。</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500">登録件数:</span>
+            <span id="tips-count-display" class="px-2 py-0.5 rounded-sm bg-slate-100 border border-slate-200 text-slate-800 text-xs font-mono font-bold">0 件</span>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3"></i>
+              <input type="text" id="tips-search-input" placeholder="キーワード検索..." class="sharp-input w-full pl-8 pr-3 py-1.5 text-xs text-slate-800">
+            </div>
+          </div>
+          <div>
+            <select id="category-filter-select" class="sharp-input w-full px-3 py-1.5 text-xs text-slate-700">
+              <option value="all">すべてのカテゴリ</option>
+              <option value="campus">キャンパス事情・設備</option>
+              <option value="club">部活・同好会・サークル</option>
+              <option value="event">イベント・行事・文化祭</option>
+              <option value="study">授業・レポート・学習法</option>
+              <option value="gourmet">周辺スポット・学割・グルメ</option>
+              <option value="daily">日常・小ネタ・あるある</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+          <div>
+            <select id="status-filter-select" class="sharp-input w-full px-3 py-1.5 text-xs text-slate-700">
+              <option value="all">すべてのステータス</option>
+              <option value="new">未確認のみ</option>
+              <option value="processed">Wiki反映済のみ</option>
+              <option value="pending">保留・要検証のみ</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Export / Import Tools -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs border-t border-slate-100">
+          <div class="flex items-center gap-2">
+            <button id="export-json-btn" class="btn-secondary px-3 py-1.5 text-xs flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> JSON保存
+            </button>
+            <button id="export-csv-btn" class="btn-secondary px-3 py-1.5 text-xs flex items-center gap-1.5">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> CSV保存
+            </button>
+          </div>
+          <div>
+            <label class="btn-secondary px-3 py-1.5 text-xs flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> JSON読込
+              <input type="file" id="import-json-input" accept=".json" class="hidden">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips List Container -->
+      <div id="tips-list-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- TAB 4: SETTINGS & GUIDES (設定・公開ガイド) -->
+    <!-- ============================================== -->
+    <div id="tab-panel-settings" class="tab-content-panel hidden space-y-6">
+
+      <!-- Webhook & Wiki Settings -->
+      <div class="sharp-card card-accent-top rounded-md p-6 sm:p-8 bg-white">
+        <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+          <i data-lucide="bell" class="w-4 h-4 text-[#010066]"></i>
+          <span>Discord Webhook &amp; Wiki連携設定</span>
+        </h2>
+        <p class="text-xs text-slate-500 mb-6">タレコミ送信時にDiscordチャンネルへ自動通知を送ることができます。</p>
+
+        <form id="settings-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+              Discord Webhook URL
+            </label>
+            <div class="flex gap-2">
+              <input type="url" id="setting-webhook-url" placeholder="https://discord.com/api/webhooks/..." class="sharp-input flex-1 px-3 py-2 text-xs font-mono text-slate-800">
+              <button type="button" id="test-webhook-btn" class="btn-secondary px-4 py-2 text-xs font-semibold whitespace-nowrap">
+                テスト送信
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">※ 設定したURLはブラウザ内に安全に保存され、送信時のみ使用されます。</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                Wikiサイト名
+              </label>
+              <input type="text" id="setting-wiki-name" placeholder="N高グループ非公式Wiki" class="sharp-input w-full px-3 py-2 text-xs text-slate-800">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                WikiトップページURL
+              </label>
+              <input type="url" id="setting-wiki-url" placeholder="https://..." class="sharp-input w-full px-3 py-2 text-xs text-slate-800">
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="btn-primary px-5 py-2 text-xs">
+              設定を保存する
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Free Hosting Guide -->
+      <div class="sharp-card rounded-md p-6 sm:p-8 bg-white space-y-4">
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="globe" class="w-4 h-4 text-slate-700"></i>
+          <span>Webサイト公開手順（完全無料）</span>
+        </h2>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          この送信サイトは静的HTML/JSで動作するため、以下のサービスですぐに無料公開（ホスティング）可能です。
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <!-- Option A: GitHub Pages -->
+          <div class="p-4 rounded-md bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-2 font-bold text-slate-900 text-xs mb-2">
+              <i data-lucide="github" class="w-4 h-4 text-slate-800"></i>
+              <span>GitHub Pages による公開（推奨）</span>
+            </div>
+            <ol class="list-decimal list-inside text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li>GitHubで新規リポジトリを作成（Public）</li>
+              <li>このプロジェクトのファイルをすべてプッシュ</li>
+              <li>リポジトリの <b>Settings &gt; Pages</b> で「Deploy from a branch」を選択して保存</li>
+              <li>数十秒で公開URLが発行されます。</li>
+            </ol>
+          </div>
+
+          <!-- Option B: Cloudflare Pages / Vercel -->
+          <div class="p-4 rounded-md bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-2 font-bold text-slate-900 text-xs mb-2">
+              <i data-lucide="cloud" class="w-4 h-4 text-slate-800"></i>
+              <span>Cloudflare Pages / Vercel</span>
+            </div>
+            <ol class="list-decimal list-inside text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li>無料アカウントを作成</li>
+              <li>GitHubリポジトリを連携するか、フォルダをアップロード</li>
+              <li>自動でSSL付きURLが発行され即座にアクセス可能になります。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[#010066]">N高グループWiki タレコミ情報局</span>
+        <span>•</span>
+        <span>非公式情報提供ポータル</span>
+      </div>
+      <div class="font-mono text-[11px]">
+        <span>Theme Color: #010066</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- MODALS -->
+  <!-- ============================================== -->
+
+  <!-- Modal: Submission Success (Sharp) -->
+  <div id="success-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-md p-6 sm:p-8 max-w-md w-full shadow-xl border border-slate-300 text-center space-y-4">
+      <div class="w-12 h-12 rounded-md bg-[#010066] text-white flex items-center justify-center mx-auto shadow-sm">
+        <i data-lucide="check" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-slate-900">タレコミを受信しました</h3>
+        <p class="text-xs text-slate-500 mt-1">ご協力ありがとうございます。情報が正常に記録されました。</p>
+      </div>
+      <div class="bg-slate-50 rounded-sm p-3.5 text-left border border-slate-200">
+        <span class="text-[10px] font-mono uppercase font-bold text-slate-400 block mb-0.5">SUBMISSION TITLE</span>
+        <p id="success-modal-title" class="text-xs sm:text-sm font-bold text-slate-800 leading-snug"></p>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        提供いただいた内容はWiki編集チームが確認し、Wikiの各記事へ反映させていただきます。
+      </p>
+      <div class="pt-2 flex gap-2">
+        <button onclick="closeSuccessModal()" class="btn-secondary flex-1 py-2.5 text-xs font-bold">
+          続けて送信する
+        </button>
+        <button onclick="closeSuccessModal(); switchTab('tips');" class="btn-primary flex-1 py-2.5 text-xs font-bold">
+          届いた一覧を見る
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Image Viewer -->
+  <div id="image-viewer-modal" onclick="closeImageModal()" class="fixed inset-0 z-50 bg-slate-950/85 hidden items-center justify-center p-4 cursor-pointer">
+    <div class="relative max-w-4xl max-h-[90vh] flex items-center justify-center" onclick="event.stopPropagation()">
+      <img id="modal-expanded-image" src="" alt="添付画像拡大" class="max-w-full max-h-[85vh] rounded-sm object-contain border border-slate-700 shadow-2xl">
+      <button onclick="closeImageModal()" class="absolute -top-3 -right-3 bg-white text-slate-900 hover:bg-slate-200 rounded-sm p-1.5 shadow transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
